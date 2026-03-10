@@ -12,7 +12,8 @@ import {
   Settings,
   LayoutDashboard,
   LogOut,
-  Warehouse
+  Warehouse,
+  Database
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,7 @@ const menuItems = [
   { name: "Tables", icon: Warehouse, href: "/admin/tables" },
   { name: "Staff", icon: Users, href: "/admin/staff" },
   { name: "Reports", icon: BarChart3, href: "/admin/reports" },
+  { name: "Backup", icon: Database, href: "/admin/backup" },
   { name: "Settings", icon: Settings, href: "/admin/settings" },
 ];
 
