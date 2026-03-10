@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'screens/tables_screen.dart';
+import 'screens/login_screen.dart';
 import 'providers/order_provider.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(
     ChangeNotifierProvider(
       create: (context) => OrderProvider(),
@@ -23,25 +25,20 @@ class WaiterApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFF97316), // Suvarn Orange
-          primary: const Color(0xFFF97316),
-          secondary: const Color(0xFF18181B),
-        ),
-        textTheme: GoogleFonts.outfitTextTheme(),
-        appBarTheme: AppBarTheme(
+        primaryColor: const Color(0xFFF97316),
+        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+        appBarTheme: const AppBarTheme(
           backgroundColor: Colors.white,
           elevation: 0,
-          centerTitle: false,
-          titleTextStyle: GoogleFonts.outfit(
-            color: const Color(0xFF18181B),
+          iconTheme: IconThemeData(color: Color(0xFF18181B)),
+          titleTextStyle: TextStyle(
+            color: Color(0xFF18181B),
             fontSize: 20,
             fontWeight: FontWeight.w900,
-            letterSpacing: -0.5,
           ),
         ),
       ),
-      home: const TablesScreen(),
+      home: const LoginScreen(),
     );
   }
 }

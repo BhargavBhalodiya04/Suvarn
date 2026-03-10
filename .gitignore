@@ -42,3 +42,15 @@ next-env.d.ts
 
 # local notes
 LOCAL_NOTES.md
+
+# Agent Artifacts
+.gemini/
+brain/
+implementation_plan.md
+walkthrough.md
+task.md
+
+# IDEs
+.vscode/
+.idea/
+*.iml

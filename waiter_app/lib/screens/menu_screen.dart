@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../providers/order_provider.dart';
+import 'order_verification_screen.dart';
 
 class MenuScreen extends StatefulWidget {
   final String tableId;
@@ -22,6 +23,94 @@ class _MenuScreenState extends State<MenuScreen> {
     OrderItem(id: 3, name: 'Garlic Naan', price: 60),
     OrderItem(id: 4, name: 'Veg Biryani', price: 290),
   ];
+
+  void _showInstructionDialog(OrderItem baseItem) {
+    String selectedOption = "Normal";
+    final List<String> options = ["Normal", "Extra Spicy", "Medium", "Non-Spicy", "Jain", "No Onion/Garlic"];
+    String customNote = "";
+
+    showDialog(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          title: Text('PREFERENCES: ${baseItem.name.toUpperCase()}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Select Quick Option:', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.grey)),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: options.map((opt) {
+                    final isSelected = selectedOption == opt;
+                    return GestureDetector(
+                      onTap: () => setDialogState(() => selectedOption = opt),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: isSelected ? Colors.orange : Colors.grey[100],
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          opt,
+                          style: TextStyle(
+                            color: isSelected ? Colors.white : Colors.grey[800],
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 20),
+                const Text('Custom Note / Special Request:', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.grey)),
+                const SizedBox(height: 8),
+                TextField(
+                  decoration: InputDecoration(
+                    hintText: 'e.g. Less oil, extra butter',
+                    hintStyle: const TextStyle(fontSize: 12),
+                    filled: true,
+                    fillColor: Colors.grey[50],
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide.none),
+                  ),
+                  onChanged: (val) => customNote = val,
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('CANCEL', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                String instruction = selectedOption != "Normal" ? selectedOption : "";
+                if (customNote.isNotEmpty) {
+                  instruction = instruction.isEmpty ? customNote : "$instruction ($customNote)";
+                }
+                
+                setState(() {
+                  cart.add(baseItem.copyWith(instruction: instruction.isEmpty ? null : instruction));
+                });
+                Navigator.pop(context);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              child: const Text('ADD TO CART', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,14 +149,14 @@ class _MenuScreenState extends State<MenuScreen> {
                 boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 10)],
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.between,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                        Text(
                          activeTable.items.isEmpty ? 'NEW ORDER' : 'ACTIVE ORDER',
-                         style: const TextStyle(fontSize: 9, fontWeight: FontWeight.black, color: Colors.orange, letterSpacing: 1.2),
+                         style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w900, color: Colors.orange, letterSpacing: 1.2),
                        ),
                        const SizedBox(height: 2),
                        Text(
@@ -127,7 +216,7 @@ class _MenuScreenState extends State<MenuScreen> {
               itemBuilder: (context, index) {
                 final item = menuItems[index];
                 return Container(
-                  margin: const EdgeInsets.bottom(15),
+                  margin: const EdgeInsets.only(bottom: 15),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -164,11 +253,7 @@ class _MenuScreenState extends State<MenuScreen> {
                       ),
                       IconButton(
                         icon: const Icon(LucideIcons.plusCircle, color: Colors.orange, size: 28),
-                        onPressed: () {
-                          setState(() {
-                            cart.add(item);
-                          });
-                        },
+                        onPressed: () => _showInstructionDialog(item),
                       )
                     ],
                   ),
@@ -186,14 +271,13 @@ class _MenuScreenState extends State<MenuScreen> {
         ),
         child: ElevatedButton(
           onPressed: () {
-            orderProvider.addItemToTable(widget.tableId, cart);
-            Navigator.pop(context);
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('KOT sent to kitchen!', style: TextStyle(fontWeight: FontWeight.bold)), 
-                backgroundColor: Colors.zinc-900,
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => OrderVerificationScreen(
+                  tableId: widget.tableId,
+                  newItems: cart,
+                ),
               ),
             );
           },
@@ -207,12 +291,12 @@ class _MenuScreenState extends State<MenuScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('SEND TO KITCHEN', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 1.1)),
+              const Text('PROCEED TO VERIFY', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 1.1)),
               const SizedBox(width: 10),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(color: Colors.orange, borderRadius: BorderRadius.circular(8)),
-                child: Text('${cart.length} NEW', style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.black)),
+                child: Text('${cart.length} NEW', style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w900)),
               )
             ],
           ),
