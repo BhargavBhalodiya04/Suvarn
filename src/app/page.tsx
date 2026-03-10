@@ -4,7 +4,8 @@ import {
   ShieldCheck,
   UtensilsCrossed,
   ChevronRight,
-  Hotel
+  Hotel,
+  ClipboardList
 } from "lucide-react";
 
 export default function EntryPortal() {
@@ -20,7 +21,7 @@ export default function EntryPortal() {
       </div>
 
       {/* Portal Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
 
         {/* Admin Card */}
         <Link href="/admin" className="group">
@@ -38,6 +39,22 @@ export default function EntryPortal() {
           </div>
         </Link>
 
+        {/* Kitchen Card */}
+        <Link href="/kitchen" className="group">
+          <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-2xl hover:border-zinc-800 transition-all duration-300 flex flex-col h-full transform group-hover:-translate-y-2">
+            <div className="h-14 w-14 rounded-2xl bg-zinc-100 text-zinc-800 flex items-center justify-center mb-6 group-hover:bg-zinc-800 group-hover:text-zinc-100 transition-colors duration-300">
+              <ClipboardList size={30} />
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">Kitchen Display</h2>
+            <p className="text-gray-500 text-sm mb-8 flex-1">
+              Live order monitor with 3-stage preparation workflow. Optimized for Kitchen touchscreens.
+            </p>
+            <div className="flex items-center text-zinc-800 font-bold group-hover:gap-2 transition-all">
+              Enter Kitchen View <ChevronRight size={20} />
+            </div>
+          </div>
+        </Link>
+
         {/* Waiter Card */}
         <Link href="/waiter" className="group">
           <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-2xl hover:border-blue-200 transition-all duration-300 flex flex-col h-full transform group-hover:-translate-y-2">
@@ -50,22 +67,6 @@ export default function EntryPortal() {
             </p>
             <div className="flex items-center text-blue-600 font-bold group-hover:gap-2 transition-all">
               Launch Waiter App <ChevronRight size={20} />
-            </div>
-          </div>
-        </Link>
-
-        {/* Kitchen Card */}
-        <Link href="/kitchen" className="group">
-          <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-2xl hover:border-green-200 transition-all duration-300 flex flex-col h-full transform group-hover:-translate-y-2">
-            <div className="h-14 w-14 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors duration-300">
-              <ClipboardList size={30} />
-            </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Kitchen Display</h2>
-            <p className="text-gray-500 text-sm mb-8 flex-1">
-              Live order monitor with 3-stage preparation workflow. Optimized for Kitchen touchscreens.
-            </p>
-            <div className="flex items-center text-green-600 font-bold group-hover:gap-2 transition-all">
-              Enter Kitchen View <ChevronRight size={20} />
             </div>
           </div>
         </Link>
