@@ -75,7 +75,7 @@ export default function EntryPortal() {
 
       {/* Footer */}
       <div className="mt-16 text-center text-gray-400 text-xs font-semibold uppercase tracking-widest">
-        &copy; 2024 Suvarn Hotel &bull; Powered by SimpleOMS
+        &copy; 2024 Suvarn Hotel &bull; Powered by Bhargav Bhalodiya
       </div>
     </div>
   );
